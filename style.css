@@ -6,11 +6,16 @@
 }
 
 body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: #eef2f7;
     padding: 30px;
 }
 
 .container {
+    width: 100%;
     max-width: 1400px;
     margin: auto;
     display: flex;
