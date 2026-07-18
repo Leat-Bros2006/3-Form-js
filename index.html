@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Form -->
+        <form class="form-card">
+            <h2>Student Register</h2>
+
+            <!-- id -->
+            <div class="input-group">
+                <label>Student ID</label>
+                <input type="number" id="studentId" placeholder="Enter student ID">
+            </div>
+
+            <!-- name -->
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="fullname" placeholder="Enter name">
+            </div>
+
+            <!-- email -->
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter email">
+            </div>
+
+            <!-- password -->
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+
+            <!-- gender -->
+            <div class="input-group">
+                <label>Gender</label>
+                <select id="gender">
+                    <option value="" disabled selected>
+                        -- Choose Gender --
+                    </option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <!-- course -->
+            <div class="input-group">
+                <label>Course</label>
+                <select id="course">
+                    <option value="" disabled selected>
+                        -- Choose Course --
+                    </option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Backend">Backend</option>
+                    <option value="UI/UX">UI/UX</option>
+                </select>
+            </div>
+
+            <!-- Button regiser -->
+            <button id="btnRegister" type="button">
+                Register
+            </button>
+
+            <div id="error" class="error">
+                <!-- <p>Please Input Field</p> -->
+            </div>
+        </form>
+
+        <!-- Table -->
+        <div class="table-card">
+            <h2>Student List</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Gender</th>
+                            <th>Course</th>
+                        </tr>
+                    </thead>
+                    <tbody id="t_body">
+                        <tr>
+                            <td>1</td>
+                            <td>Leat Bros</td>
+                            <td>leat@gmail.com</td>
+                            <td>Male</td>
+                            <td>Frontend</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="./script.js"></script>
+</html>
