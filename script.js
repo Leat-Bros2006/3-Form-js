@@ -5,7 +5,6 @@ const error = document.getElementById("error")
 const studentId = document.getElementById("studentId");
 const fullname = document.getElementById("fullname");
 const email = document.getElementById("email");
-const password = document.getElementById("password");
 const gender = document.getElementById("gender");
 const course = document.getElementById("course");
 
@@ -19,7 +18,6 @@ btnRegister.addEventListener("click", function () {
         studentId.value === "" ||
         fullname.value === "" ||
         email.value === "" ||
-        password.value === "" ||
         gender.value === "" ||
         course.value === ""
     ) {
@@ -31,7 +29,6 @@ btnRegister.addEventListener("click", function () {
         id: studentId.value,
         fullname: fullname.value,
         email: email.value,
-        password: password.value,
         gender: gender.value,
         course: course.value
     };
