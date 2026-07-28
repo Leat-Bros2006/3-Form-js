@@ -8,8 +8,11 @@ const email = document.getElementById("email");
 const gender = document.getElementById("gender");
 const course = document.getElementById("course");
 
+// empty variable
 let students = [];
+let updateId = null
 
+// // ========= Btn Register =========
 btnRegister.addEventListener("click", function () {
 
     error.innerHTML = ""
@@ -21,7 +24,7 @@ btnRegister.addEventListener("click", function () {
         gender.value === "" ||
         course.value === ""
     ) {
-        error.innerHTML = `<p>Please Input Field</p>`
+        error.innerHTML = `<small>Please Input Field</small>`
         return;
     }
 
@@ -33,16 +36,38 @@ btnRegister.addEventListener("click", function () {
         course: course.value
     };
 
-    students.push(student);
 
+    if (updateId === null) {
+        students.push(student);
+    } else {
+        students = students.map((item) => {
+            if (item.id === updateId) {
+                return student
+            }
+
+            return item
+
+        })
+
+        updateId = null
+
+    }
+
+    // Display Data
     displayStudents();
+
+    // Clear input
+    studentId.value = ""
+    fullname.value = ""
+    email.value = ""
+    gender.value = ""
+    course.value = ""
 
 });
 
+// ========= Display Student =========
 function displayStudents() {
-
     let result = students.map((student) => {
-
         return `
             <tr>
                 <td>${student.id}</td>
@@ -50,6 +75,10 @@ function displayStudents() {
                 <td>${student.email}</td>
                 <td>${student.gender}</td>
                 <td>${student.course}</td>
+                <td class="active">
+                    <button onclick="deleteStudent('${student.id}')" class="delete">Delete</button>
+                    <button onclick="editStudent('${student.id}')">Edit</button>
+                </td>
             </tr>
         `;
 
@@ -57,4 +86,35 @@ function displayStudents() {
 
     tBody.innerHTML = result;
 
+}
+
+// ========= Delete Student =========
+function deleteStudent(deleteById) {
+    students = students.filter((item) => item.id !== deleteById)
+
+    displayStudents()
+}
+
+
+// ========= Edit Student =========
+function editStudent(editById) {
+    let student = students.find(item => item.id == editById)
+
+    studentId.value = student.id
+    fullname.value = student.fullname
+    email.value = student.email
+    gender.value = student.gender
+    course.value = student.course
+
+    console.log({
+        id: studentId.value,
+        name: fullname.value,
+        email: email.value,
+        gender: gender.value,
+        course: course.value
+    })
+
+    updateId = editById
+
+    console.log(updateId)
 }

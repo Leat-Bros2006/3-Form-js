@@ -92,6 +92,33 @@ button:hover {
     background: #4338ca;
 }
 
+.error{
+    color: red;
+    text-align: center;
+    margin-top: 7px;
+}
+
+.active{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.active button{
+    margin-top: 0px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.delete{
+    background-color:red;
+    transition: all 0.3s;
+}
+
+.delete:hover{
+    background-color:rgb(231, 4, 4);
+}
+
 /* Table */
 .table-responsive {
     overflow-x: auto;
@@ -109,9 +136,12 @@ thead {
 
 th,
 td {
-    padding: 14px;
+    padding: 12px 14px;
     text-align: left;
+    vertical-align: middle;
 }
+
+
 
 tbody tr:nth-child(even) {
     background: #f5f6ff;
@@ -119,12 +149,6 @@ tbody tr:nth-child(even) {
 
 tbody tr:hover {
     background: #e8ebff;
-}
-
-.error{
-    color: red;
-    text-align: center;
-    margin-top: 10px;
 }
 
 /* Mobile */
