@@ -2,7 +2,6 @@ const btnRegister = document.getElementById("btnRegister");
 const tBody = document.getElementById("t_body");
 const error = document.getElementById("error")
 
-const studentId = document.getElementById("studentId");
 const fullname = document.getElementById("fullname");
 const email = document.getElementById("email");
 const gender = document.getElementById("gender");
@@ -18,7 +17,6 @@ btnRegister.addEventListener("click", function () {
     error.innerHTML = ""
 
     if (
-        studentId.value === "" ||
         fullname.value === "" ||
         email.value === "" ||
         gender.value === "" ||
@@ -29,7 +27,7 @@ btnRegister.addEventListener("click", function () {
     }
 
     const student = {
-        id: studentId.value,
+        id: String(Date.now()),
         fullname: fullname.value,
         email: email.value,
         gender: gender.value,
@@ -44,9 +42,7 @@ btnRegister.addEventListener("click", function () {
             if (item.id === updateId) {
                 return student
             }
-
             return item
-
         })
 
         updateId = null
@@ -57,7 +53,6 @@ btnRegister.addEventListener("click", function () {
     displayStudents();
 
     // Clear input
-    studentId.value = ""
     fullname.value = ""
     email.value = ""
     gender.value = ""
@@ -67,10 +62,10 @@ btnRegister.addEventListener("click", function () {
 
 // ========= Display Student =========
 function displayStudents() {
-    let result = students.map((student) => {
+    let result = students.map((student, index) => {
         return `
             <tr>
-                <td>${student.id}</td>
+                <td>${index + 1}</td>
                 <td>${student.fullname}</td>
                 <td>${student.email}</td>
                 <td>${student.gender}</td>
@@ -100,14 +95,12 @@ function deleteStudent(deleteById) {
 function editStudent(editById) {
     let student = students.find(item => item.id == editById)
 
-    studentId.value = student.id
     fullname.value = student.fullname
     email.value = student.email
     gender.value = student.gender
     course.value = student.course
 
     console.log({
-        id: studentId.value,
         name: fullname.value,
         email: email.value,
         gender: gender.value,
