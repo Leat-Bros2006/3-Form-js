@@ -14,8 +14,8 @@ body {
 .container {
     width: 100%;
     max-width: 1300px;
-    padding: 20px;
-    /* margin: auto; */
+    padding: 60px 20px;
+    margin: auto;
     display: flex;
     gap: 25px;
     align-items: start;
@@ -155,7 +155,10 @@ tbody tr:hover {
 
     .container {
         flex-direction: column;
+        padding: 20px;    
     }
+
+    
 
     .form-card,
     .table-card {
