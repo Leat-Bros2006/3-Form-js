@@ -6,21 +6,19 @@
 }
 
 body {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    /* justify-content: center; */
     background: #eef2f7;
-    padding: 30px;
+    /* padding: 30px; */
 }
 
 .container {
     width: 100%;
-    max-width: 1400px;
-    margin: auto;
+    /* max-width: 1300px; */
+    padding: 50px 100px;
+    /* margin: auto; */
     display: flex;
     gap: 25px;
-    align-items: flex-start;
+    align-items: start;
 }
 
 /* Left */
